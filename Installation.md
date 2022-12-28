@@ -1,47 +1,25 @@
-Once you download [Bebbo](https://www.bebbo.app) from [iOS](https://apps.apple.com/us/app/bebbo/id1588918146) or [Android](https://play.google.com/store/apps/details?id=org.unicef.ecar.bebbo) you can install it on your device. Let us describe how to install the application.
+### Once you download [Bebbo](https://www.bebbo.app) from [iOS](https://apps.apple.com/us/app/bebbo/id1588918146) or [Android](https://play.google.com/store/apps/details?id=org.unicef.ecar.bebbo) you can install it on your device. Let us describe how to install the application.
 
-1. First screen you will see is a splash screen.
+First screen you will see is a splash screen. Then list of countries should be displayed. Please select your country.
 
-2. Then select your country.
+   ![Country List](https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/blob/main/referenceImages/Wiki/Onboarding%20screens/1.%20Countries.jpg)   
 
-3. Select your language from the existing languages.  
+Next select your language from the existing languages. You will get a warning message if you have selected a Rest of the world as your country. It is just to inform you that vaccinations and health check-up screens will not be customized to a specific country's health system.
 
-4. You will get a warning message if you select a Rest of the world. It is just to inform you that vaccinations and health check-up screens will not be customized to a specific country's health system.
+   ![Warning message](https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/blob/main/referenceImages/Wiki/Onboarding%20screens/2.%20Warning%20message.jpg)
 
-5. You can change your selection by clicking on Edit button or continue your selection.
+You can change your selection by clicking on Edit button or continue to the next screen.
 
-Once you click Continue below APIs will be called: 
+   ![Edit Language or Country](https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/blob/main/referenceImages/Wiki/Onboarding%20screens/3.%20Language%20continue.jpg)
 
-* /api/sponsors/{{countryID}}
-* /api/basic-pages/{{languageId}}
-* /api/taxonomies/{{languageId}}/all
+Next few screens are just to give you some idea about application. Then Terms & Conditions screen will show up. You must agree to the terms and conditions if you wish to continue.
 
-For example: https://staging.bebbo.app/api/sponsors/126 or https://staging.bebbo.app/api/basic-pages/en
+   ![Terms and Conditions](https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/blob/main/referenceImages/Wiki/Onboarding%20screens/4.%20T%26C.jpg)
 
-6. To continue you must agree to the terms and conditions.
+Provide information about your child and select your relationship to the child. 
 
-Below APIs will be called after Terms & Conditions screen:
+   ![Add Children Information](https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/blob/main/referenceImages/Wiki/Onboarding%20screens/5.%20Child.jpg)
 
-* /api/surveys/{{languageId}}
-* /api/faqs/{{languageId}}
-* /api/daily-homescreen-messages/{{languageId}}
-* /api/milestones/{{languageId}}
-* /api/child-development-data/{{languageId}}
-* /api/vaccinations/{{languageId}}
-* /api/health-checkup-data/{{languageId}}
-* /api/standard_deviation/{{languageId}}
-* /api/faqs/{{languageId}}
-* /api/activities/{{languageId}}
-* /api/video-articles/{{languageId}}
-* /api/related-article-contents/{{languageId}}/milestone
-* /api/pinned-contents/{{languageId}}/vaccinations
-* /api/pinned-contents/{{languageId}}/child_growth
-* /api/pinned-contents/{{languageId}}/child_development/41
-* /api/pinned-contents/{{languageId}}/child_development/40
-* /api/pinned-contents/{{languageId}}/health_check_ups
-* /api/pinned-contents/{{languageId}}/faq
-
-7. Provide information about your child and select your relationship to the child. 
-
-8. Here you can add more children or edit them.
+We have now almost finished. You can add more children or edit them.
  
+   ![Add or edit child](https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/blob/main/referenceImages/Wiki/Onboarding%20screens/6.%20Add%20more%20child.jpg)
