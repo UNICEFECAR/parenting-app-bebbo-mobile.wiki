@@ -6,7 +6,6 @@ Here is a [link to the app](https://apps.apple.com/us/app/bebbo/id1588918146) in
 
 Here is a [link to the app](https://play.google.com/store/apps/details?id=org.unicef.ecar.bebbo) in Play store.
 
-You can read about [Bebbo technical documentation](https://www.bebbo.app) here.
 
 
 
