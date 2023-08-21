@@ -8,7 +8,7 @@
 |<p><h3>**Walkthrough screens**</h3></p><p>Multilingual text and images are embedded with the app code.</p>|
 | :- |
 |<img width="1021" alt="Walkthrough screens" src="https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/assets/1585349/e7950ac5-3f46-4aff-8353-f3ca2b65b5dc">|
-
+| :- |
 
 
 |![A screenshot of a blue screen
