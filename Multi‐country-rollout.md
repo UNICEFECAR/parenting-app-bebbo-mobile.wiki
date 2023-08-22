@@ -8,11 +8,11 @@ A single app, Bebbo, for all the countries is recommended instead of different a
 
 The only exception is Kosovo that has its own app called Foleja. It uses the same global CMS but the app is branded with a different name. 
 
-**App name in mobile phones**
+## App name in mobile phones
 
 Mobile application name is set to different languages to support mobile language. So Bebbo app name is written in different languages and display it below app icons. This is done using localization of app name in iOS and android. Configured language is displayed according to mobile app language. If the mobile app language is not matched with the available language in the app, then English language is displayed.
 
-**App names display in the device based on device language.**
+App names display in the device based on device language.
 
 |**Language**|**Text**|
 | :- | :- |
@@ -40,7 +40,7 @@ Mobile application name is set to different languages to support mobile language
 |Moldova-Romania|Bebbo|
 |Romania-Romanian|Bebbo|
 
-<a name="_heading=h.monfzehwj1l2"></a>**Multilanguage support in stores**
+## Multilanguage support in stores
 
 <a name="_heading=h.e15ftjvvdk6t"></a>Apple Store
 
