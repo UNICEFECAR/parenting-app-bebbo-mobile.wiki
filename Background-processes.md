@@ -91,21 +91,18 @@ Following are data types and validation for every user input:
 
 Please refer below details and data flow of Growth, Vaccine and Health-checkup modules.
 ### Data object for Health Check-ups, Vaccination and Growth
-![](Aspose.Words.e4c2597b-8738-47e1-8b96-9392ba0485fd.001.png)
+![data-object](https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/assets/1585349/e5ad79c4-159a-4f13-99d1-60c88062db40)
 
-Add growth measurement flow![A picture containing text, screenshot, diagram, font
+### Add growth measurement flow
+![add-measurement-flow](https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/assets/1585349/71c3360e-7e07-4355-815a-bdf530e73a3d)
 
-Description automatically generated](Aspose.Words.e4c2597b-8738-47e1-8b96-9392ba0485fd.002.png)
 ### Edit Health Check-up and Vaccination flow
-![](Aspose.Words.e4c2597b-8738-47e1-8b96-9392ba0485fd.003.png)
+![edit-vc-and-hc](https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/assets/1585349/14c90e55-950e-4c17-b620-10b933f10dd1)
 
-### Edit Growth flow
-![](Aspose.Words.e4c2597b-8738-47e1-8b96-9392ba0485fd.004.png)
+### Edit/Delete Growth flow
+![edit-growth-flow](https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/assets/1585349/9ff32025-01c6-4e1a-9fe4-9849577895eb)
 
-### Delete flow
-![](Aspose.Words.e4c2597b-8738-47e1-8b96-9392ba0485fd.005.png)
-
-## <a name="_heading=h.1mexsseyk5aq"></a>**Content Sync from CMS to app**
+## Content Sync from CMS to app
 The app’s content is downloaded during onboarding in the language selected by the user. There are 3 way the content gets updated:
 
 1. Periodic sync
@@ -137,7 +134,7 @@ Data which is marked as \* is updated during one of the 3 methods of syncing. Al
 
 1. Loading screen images (Dynamic sponsors and national partner images is downloaded images)
 1. Static page content
-1. Basic Pages (Terms and Conditions, About us, Privacy Policy and Survey links) 
+1. Basic Pages (Terms and Conditions, About us, Privacy Policy and Survey links)
 1. Category and tags listing with all taxonomy data
 1. FAQ content
 1. Daily notification data
@@ -145,7 +142,7 @@ Data which is marked as \* is updated during one of the 3 methods of syncing. Al
 1. Articles based on child’s age period and all articles related to Growth, Development tool(milestone), Vaccination, Health Check-up
 1. Content for Tools - Growth, Development(milestones), Vaccination, Health Check-up - All age data is downloaded.
 
-       1. Periodic sync
+### 1.Periodic sync
 
 Mobile applications will download data periodically (monthly and weekly) when the user starts the app on a good network.
 
@@ -201,7 +198,7 @@ On the mobile side, APIs are divided into different groups which will sync data 
 |**Weekly**|related-article-contents-milestone|15\.13|No|
 |**Weekly**|faq\_pinned\_new|179\.47|Yes|
 
-### **2.** Sync from Settings
+### 2. Sync from Settings
 **Download update**
 
 Content is updated when the ‘Download update’ button is tapped and confirmed. It only downloads content related to child age period and only delta content for the few APIs (article, games, video article, FAQ, pinned article for FAQ, pinned article FAQ new). When the download is complete, the user sees a message that updates were successful. If the download was interrupted, the user sees a notice and a prompt to retry downloading.          
@@ -218,10 +215,12 @@ Considering Data Saver Mode OFF, if low bandwidth detected then the app prompts 
 Considering Data Saver Mode ON, but good bandwidth detected then the app prompts the user to disable it, so images are downloaded.
 
 On first download all, it downloads all child group data, but when user downloads all data again at that time only updated delta is downloaded for a few APIs (article, games, video article, FAQ, pinned article for FAQ, pinned article FAQ new).
+
 ### 3\. Force Update 
 There is a small API providing information about whether the app must update data. In the CMS, there is a flag that can be set/unset by CMS admin. If it is true then the mobile app must update mobile data, if it is false, then the mobile app can perform sync as per defined periodicity.
+
 ## <a name="_heading=h.pcnr8qmhjdvj"></a>**Modes of operation for mobile app**
-1. ### <a name="_heading=h.xztozz15s8k4"></a>**Full offline mode**
+### Full offline mode
 <a name="_heading=h.xzvx9jatmt7p"></a>App works with data available in offline Realm DB. All the screens and functionality are working in offline mode with available child data.
 
 - No network at first time user opens the app.
@@ -231,8 +230,8 @@ There is a small API providing information about whether the app must update dat
 - No network on next time:
 
 Previously downloaded content is saved on mobile DB. Mobile app displays the same available content on screens. If images are already cached or available on mobile is displayed. New images won't be downloaded.
-1. ### <a name="_heading=h.kttsud4c8p76"></a>**Low bandwidth (data saver mode)**
-<a name="_heading=h.1fob9te"></a>If a user has enabled data saver mode from the setting, the mobile app does not download images when users traverse to different screens.
+### Low bandwidth (data saver mode)
+If a user has enabled data saver mode from the setting, the mobile app does not download images when users traverse to different screens.
 
 Considering data saver mode OFF, if low bandwidth detected then the app prompts the user to enable it for good performance.
 
@@ -265,7 +264,7 @@ Describes the current generation of the cellular connection. Possible values of 
 |3g|Yes|Currently connected to a 3G cellular network. Includes EHRPD, EVDO, HSPA, HSUPA, HSDPA, and UTMS type connections|
 |4g|No|Currently connected to a 4G cellular network. Includes HSPAP and LTE type connections|
 ###
-1. ### <a name="_heading=h.9n054jmk4j9f"></a><a name="_heading=h.3znysh7"></a>**Good bandwidth**
+### Good bandwidth
 #### <a name="_heading=h.umz9glkr2rja"></a>**First time app starts using a good network.**
 Mobile app will download data as per user preference about language, country and added child data if good network is detected. That will help users to view personalized content.
 
@@ -277,30 +276,24 @@ Considering Data Saver Mode ON, but good bandwidth detected then the app will pr
 #### <a name="_heading=h.z7m871ccql5r"></a>**Mobile app installed and launched next time.**
 Mobile app will only check for the Survey API and force update API. If the Survey API has data, then the mobile app will process the data and save in mobile app for further use. If force update on CMS is turned on for that country, then updated data will be downloaded in the mobile app.
 
-![](Aspose.Words.e4c2597b-8738-47e1-8b96-9392ba0485fd.006.png)
-
-
-
-
-<a name="_heading=h.mn5m61jxb06p"></a>
+![app-launch-flow](https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/assets/1585349/cd09837c-e1fb-4aba-b67a-89d55c1d4669)
 
 Monthly or weekly data sync is scheduled during app launch.
 
-![](Aspose.Words.e4c2597b-8738-47e1-8b96-9392ba0485fd.007.png)
-3. <a name="_heading=h.2et92p0"></a>**Other scenarios<a name="_heading=h.os5kzwirloj6"></a>**
+![app-launch-weekly-sync](https://github.com/UNICEFECAR/parenting-app-bebbo-mobile/assets/1585349/828904b0-6aca-498c-8d3b-88dca91fdcdd)
 
-   ------------------------------------------------------------------------------------------
+### Other scenarios
+
 #### **When user adds another child**
 **ONLINE -** mobile app downloads article data for a newly added child.
 
 <a name="_heading=h.9aojq8hj7d8s"></a>**OFFLINE -** mobile app saves child data, but related data will be downloaded once the app is online. App will remind users to connect to the internet to download child age related data. 
 #### <a name="_heading=h.qyhkbssq0lfc"></a>**Editing child profile**
-#### When user updates any child details like date of birth or original due date, and data is not matched with the current development period, then new data will be downloaded as per new age.
+When user updates any child details like date of birth or original due date, and data is not matched with the current development period, then new data will be downloaded as per new age.
 If development period will be the same after updating date of birth:
 
 - No need to download content. The same development period data is already there in the app.
 - No need to clean up development period data.
-
 
 |<a name="_heading=h.gonxdaelwiv"></a>**Child data in Tools and Articles**|**DOB**|**Original Due Date**|**IsPremature**|**ChildGender**|**ParentGender**|
 | :- | :- | :- | :- | :- | :- |
