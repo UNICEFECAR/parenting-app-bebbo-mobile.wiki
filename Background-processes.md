@@ -109,7 +109,7 @@ The app’s content is downloaded during onboarding in the language selected by 
 1. Sync from Settings
 1. Sync when Force update is triggered by CMS user
 
-<a name="_heading=h.c7paqk9wxwpm"></a>Before any of these syncs happens, the app is installed with ‘pre-populated’ content that is embedded into the app code in all languages for those who use the app offline right after installation.This content includes the following:
+<a name="_heading=h.c7paqk9wxwpm"></a>Before any of these syncs happens, the app is installed with ‘pre-populated’ content that is embedded into the app code in all languages for those who use the app offline right after installation. This content includes the following:
 
 
 |APIs|Languages|JSON Size (KB)|
@@ -118,10 +118,10 @@ The app’s content is downloaded during onboarding in the language selected by 
 |Walkthrough text|Multilingual|>100|
 |App sharing text|Multilingual|<50|
 |T&C, About us, Privacy policy\*|Multilingual|<20|
-|Development diary tool data\*|Multilingual|>800|
-|1 article for each Article category\*|Multilingual|>350|
+|Development diary tool data(HC, VC, Development Period, Growth)\*|Multilingual|>800|
+|1 article which is linked to all categories and age periods \*|Multilingual|>350|
 |Static text of mobile menus & all screen labels (UI string literals)|Multilingual|>400|
-|12 Games per development period|Multilingual|>10|
+|1 Games per development period - total 12 games|Multilingual|>10|
 |3 milestones in each development period|Multilingual|>10|
 |Taxonomy data(master data)|Multilingual|>200|
 |Standard deviation 45 scenario text|Multilingual|>10|
