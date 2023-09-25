@@ -119,10 +119,10 @@ The app’s content is downloaded during onboarding in the language selected by 
 |App sharing text|Multilingual|<50|
 |T&C, About us, Privacy policy\*|Multilingual|<20|
 |Development diary tool data(HC, VC, Development Period, Growth)\*|Multilingual|>800|
-|1 article which is linked to all categories and age periods \*|Multilingual|>350|
+|1 article which is linked to all categories and age periods \*|Multilingual|>10|
 |Static text of mobile menus & all screen labels (UI string literals)|Multilingual|>400|
-|1 Games per development period - total 12 games|Multilingual|>10|
-|3 milestones in each development period|Multilingual|>10|
+|1 Games per development period - total 12 games|Multilingual|>30|
+|3 milestones in each development period|Multilingual|>15|
 |Taxonomy data(master data)|Multilingual|>200|
 |Standard deviation 45 scenario text|Multilingual|>10|
 
