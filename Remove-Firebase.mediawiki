@@ -1,0 +1,11 @@
+Run the below command on the project directory.
+npm uninstall <@react-native-firebase/app>
+Remove Firebase related folder from the node package if not deleted 
+
+Check the below text in the Package.json, if not removed automatically then remove it manually
+
+"@react-native-firebase/analytics": "^15.1.1",
+"@react-native-firebase/app": "^15.1.1",
+"@react-native-firebase/crashlytics": "^15.1.1",
+"@react-native-firebase/dynamic-links": "^15.4.0",
+"@react-native-firebase/messaging": "^15.1.1",
