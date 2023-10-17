@@ -189,7 +189,7 @@ Facebook SDK is installed in the app in order to advertise the app on Facebook. 
 
 
 
-## <a name="_heading=h.3dy6vkm"></a>**Remove Facebook **
+## <a name="_heading=h.3dy6vkm"></a>Remove Facebook
 
 1. Uninstall below node package from the project
 
