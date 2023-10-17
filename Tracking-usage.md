@@ -146,21 +146,19 @@ Remove all reference codes from the above imports which were removed
 
 9. Remove the below code from androidmanifest.xml file.
 
-
-     `<service`
-          `android:name="com.dieam.reactnativepushnotification.modules.RNPushNotificationListenerService"`
-            `android:exported="false" >`
-            `<intent-filter>`
-                `<action android:name="com.google.firebase.MESSAGING_EVENT" />`
-            `</intent-filter>`
-     `</service>`
-     `<meta-data android:name="com.google.firebase.messaging.default_notification_icon"`
-             `android:resource="@mipmap/ic_notification" />`
-     `<meta-data`
-            `android:name="com.google.firebase.messaging.default_notification_color"`
-            `android:resource="@color/noti_color"`
-            `tools:replace="android:resource" />`
-
+                    `<service`
+                          `android:name="com.dieam.reactnativepushnotification.modules.RNPushNotificationListenerService"`
+                            `android:exported="false" >`
+                            `<intent-filter>`
+                                `<action android:name="com.google.firebase.MESSAGING_EVENT" />`
+                            `</intent-filter>`
+                     `</service>`
+                     `<meta-data android:name="com.google.firebase.messaging.default_notification_icon"`
+                             `android:resource="@mipmap/ic_notification" />`
+                     `<meta-data`
+                            `android:name="com.google.firebase.messaging.default_notification_color"`
+                            `android:resource="@color/noti_color"`
+                            `tools:replace="android:resource" />`
 
 
 10. Remove the below line from iOS AppDelegate.m
@@ -184,7 +182,62 @@ Remove all reference codes from the above imports which were removed
 
 
 
-
-
 ## <a name="_heading=h.3dy6vkm"></a>**Facebook**
 Facebook SDK is installed in the app in order to advertise the app on Facebook. iOS version is v12.3.2 and Android version is  v12.3.0 with need of upgradation. A Facebook app is created and owned by UNICEF Business Manager. For ad accounts to be linked to this app, Business Manager account can give permissions, please contact Jacob Hunt from Communications team in HQ.
+
+
+
+
+
+## <a name="_heading=h.3dy6vkm"></a>**Remove Facebook **
+
+1. Uninstall below node package from the project
+
+     `npm uninstall <@react-native-fbsdk-next>`
+
+ Remove below line from Package.json if not removed automatically
+
+     `"react-native-fbsdk-next": "^7.3.3",`
+
+2. Remove below keys from ios.plist file
+
+`FacebookAdvertiserIDCollectionEnabled`
+`FacebookAppID`
+
+
+3. Remove below line from build.gradle
+
+`force 'com.facebook.android:facebook-android-sdk:12.3.0'`
+
+
+
+4. Remove below code form ​​ /AppNavigation.tsx file
+
+       `const handleDynamicLink = (link: any): any => {`
+        `if (link && link.url) {`
+            `//  Alert.alert("foreground dynamic link",link.url);`
+            `const facebookId = getSearchParamFromURL(link.url, 'facebook_id');`
+            `facebookId && facebookId != '' ? analytics().setUserProperties({`
+                `facebook_id: facebookId`
+            `}) : null;`
+            `console.log(facebookId, "..facebookId.");`
+        `}`
+       `};`
+       `useEffect(() => {`
+        `const unsubscribe = DynamicLinks().onLink(handleDynamicLink);`
+        `// When the component is unmounted, remove the listener`
+        `DynamicLinks()`
+            `.getInitialLink()`
+            `.then((link: any) => {`
+                `console.log(link, "..11link")`
+                `if (link && link.url) {`
+                    `// Alert.alert("background dynamic link",link.url);`
+                    `const facebookId = getSearchParamFromURL(link.url, 'facebook_id');`
+                    `facebookId && facebookId != '' ? analytics().setUserProperties({`
+                        `facebook_id: facebookId`
+                    `}) : null;`
+                    `console.log(facebookId, "..facebookId11.")`
+                `}`
+            `});`
+        `return (): any => unsubscribe();`
+       `}, []);`
