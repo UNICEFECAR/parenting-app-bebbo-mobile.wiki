@@ -176,27 +176,28 @@ On the mobile side, APIs are divided into different groups which will sync data 
 
 |**Frequency**|**API**|**Size (kb)**|**Delta download**|
 | :- | :- | :- | :- |
-|**Weekly**|Articles|1mb to 2 mb|Yes|
-|**Weekly**|video-articles|56\.2|Yes|
-|Monthly|basic-pages|8\.59|No|
-|Monthly|daily-homescreen-messages|5\.75|No|
-|Monthly|milestones|12\.06|No|
-|**Weekly**|Faqs|51\.92|Yes|
-|Monthly|sponsors|2\.17|No|
-|**Weekly**|taxonomies|30|No|
-|Monthly|child-development-data|3\.73|No|
-|Monthly|vaccinations|2\.28|No|
-|**Weekly**|Games|145\.3|Yes|
-|Monthly|health-checkup-data|1\.4|No|
-|**Weekly**|child\_growth\_pinned|57|No|
-|**Weekly**|child\_developmen\_girl|32\.9|No|
-|**Weekly**|child\_development\_boy|32\.89|No|
-|**Weekly**|health\_check\_ups\_pinned|17\.26|No|
-|**Weekly**|faq\_pinned|179\.47|Yes|
-|**Weekly**|vaccinations\_pinned|8\.97|No|
+|**Weekly**| articles |1mb to 2 mb|Yes|
+|**Weekly**| video-articles |56\.2|Yes|
+|Monthly| basic-pages |8\.59|No|
+|Monthly| daily-homescreen-messages |5\.75|No|
+|Monthly| milestones |12\.06|No|
+|**Weekly**| faqs |51\.92|Yes|
+|Monthly| sponsors |2\.17|No|
+|**Weekly**| taxonomies |30|No|
+|Monthly| child-development-data |3\.73|No|
+|Monthly| vaccinations |2\.28|No|
+|**Weekly**| activities |145\.3|Yes|
+|Monthly| health-checkup-data |1\.4|No|
+|**Weekly**|pinned-contents\/{{languageId}}\/child\_growth|57|No|
+|**Weekly**| pinned-contents\/{{languageId}}\/health_check_ups|17\.26|No|
+|**Weekly**|pinned-contents\/{{languageId}}\/faq|179\.47|Yes|
+|**Weekly**|pinned-contents\/{{languageId}}\/vaccinations|8\.97|No|
 |Monthly|standard\_deviation|2\.99|No|
-|**Weekly**|related-article-contents-milestone|15\.13|No|
+|**Weekly**|related-article-contents\/{{languageId}}\/milestone|15\.13|No|
 |**Weekly**|faq\_pinned\_new|179\.47|Yes|
+
+surveys
+check-update
 
 ### 2. Sync from Settings
 **Download update**
