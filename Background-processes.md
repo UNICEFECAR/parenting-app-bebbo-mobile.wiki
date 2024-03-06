@@ -194,10 +194,9 @@ On the mobile side, APIs are divided into different groups which will sync data 
 |**Weekly**|pinned-contents\/{{languageId}}\/vaccinations|8\.97|No|
 |Monthly|standard\_deviation|2\.99|No|
 |**Weekly**|related-article-contents\/{{languageId}}\/milestone|15\.13|No|
-|**Weekly**|faq\_pinned\_new|179\.47|Yes|
+|**Weekly**|updated-pinned-contents\/{{languageId}}\/faq|179\.47|Yes|
 
-surveys
-check-update
+Note: surveys and check-update apis are called every time on app start. 
 
 ### 2. Sync from Settings
 **Download update**
