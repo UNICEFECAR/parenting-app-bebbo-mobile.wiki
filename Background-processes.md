@@ -105,9 +105,10 @@ Please refer below details and data flow of Growth, Vaccine and Health-checkup m
 ## Content Sync from CMS to app
 The app’s content is downloaded during onboarding in the language selected by the user. There are 3 way the content gets updated:
 
-1. Periodic sync
-1. Sync from Settings
-1. Sync when Force update is triggered by CMS user
+1. Onboarding on Bebbo App
+2. Periodic sync
+3. Sync from Settings
+4. Sync when Force update is triggered by CMS user
 
 <a name="_heading=h.c7paqk9wxwpm"></a>Before any of these syncs happens, the app is installed with ‘pre-populated’ content that is embedded into the app code in all languages for those who use the app offline right after installation. This content includes the following:
 
@@ -142,7 +143,50 @@ Data which is marked as \* is updated during one of the 3 methods of syncing. Al
 1. Articles based on child’s age period and all articles related to Growth, Development tool(milestone), Vaccination, Health Check-up
 1. Content for Tools - Growth, Development(milestones), Vaccination, Health Check-up - All age data is downloaded.
 
-### 1.Periodic sync
+### 1. Onboarding on Bebbo App
+
+Mobile application will download data on the app start on the below different screens.
+
+**1) After country selection screen**
+
+When user select country and language confirm, Mobile app will download data from below apis. 
+
+* sponsors - Loading screen images (Dynamic sponsors and national partner images is downloaded images)
+* basic-pages - Static page content like privacy policy, terms and condition, about us
+* taxonomies - Category and tags listing with all taxonomy data
+
+
+
+**2) After terms and condition screen**
+
+When user accept terms and condition and proceed further at that time Mobile app will download data from below apis. 
+
+* video-articles - Video Article data used in development tool and milestone videos
+* daily-homescreen-messages - Daily notification data for home screen
+* activities - All games details
+* surveys - Survey details
+* faqs - FAQ content
+* milestones - List of all milestones
+* child-development-data - Child development data
+* vaccinations - list of vaccine data
+* health_check_ups - List of Health checkup records
+* standard_deviation - 45 growth scenarios 
+* pinned-contents/{{languageId}}/vaccinations - pinned articles for vaccinations
+* pinned-contents/{{languageId}}/health_check_ups - Pinned article for healthcheckups
+* pinned-contents/{{languageId}}/child_growth - Pinned articles for growth scenario 
+* pinned-contents/{{languageId}}/faq - Pinned article for FAQ articles
+* related-article-contents/{{languageId}}/milestone - related articles for milestones
+
+
+
+**3) After adding Childs and proceed towards**
+
+* articles - Articles based on child’s age periods
+
+
+
+
+### 2.Periodic sync
 
 Mobile applications will download data periodically (monthly and weekly) when the user starts the app on a good network.
 
@@ -198,7 +242,7 @@ On the mobile side, APIs are divided into different groups which will sync data 
 
 Note: surveys and check-update apis are called every time on app start. 
 
-### 2. Sync from Settings
+### 3. Sync from Settings
 **Download update**
 
 Content is updated when the ‘Download update’ button is tapped and confirmed. It only downloads content related to child age period and only delta content for the few APIs (article, games, video article, FAQ, pinned article for FAQ, pinned article FAQ new). When the download is complete, the user sees a message that updates were successful. If the download was interrupted, the user sees a notice and a prompt to retry downloading.          
@@ -216,7 +260,7 @@ Considering Data Saver Mode ON, but good bandwidth detected then the app prompts
 
 On first download all, it downloads all child group data, but when user downloads all data again at that time only updated delta is downloaded for a few APIs (article, games, video article, FAQ, pinned article for FAQ, pinned article FAQ new).
 
-### 3\. Force Update 
+### 4\. Force Update 
 There is a small API providing information about whether the app must update data. In the CMS, there is a flag that can be set/unset by CMS admin. If it is true then the mobile app must update mobile data, if it is false, then the mobile app can perform sync as per defined periodicity.
 
 ## <a name="_heading=h.pcnr8qmhjdvj"></a>**Modes of operation for mobile app**
