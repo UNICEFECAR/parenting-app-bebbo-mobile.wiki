@@ -181,7 +181,9 @@ When user accept terms and condition and proceed further at that time Mobile app
 
 **3) Loading screen 3 - After adding Childs and proceed towards**
 
-* articles - Articles based on child’s age periods
+* articles - Articles based on child’s age periods. Required age periods are passed in URL using comma separator. 
+
+`{{bebboURL}}/api/articles/{{languageId}}?childAge=41,42,48&childGender=all&parentGender=all&category=all`
 
 
 
@@ -190,7 +192,9 @@ When user accept terms and condition and proceed further at that time Mobile app
 
 Mobile applications will download data periodically (monthly and weekly) when the user starts the app on a good network.
 
-Mobile apps should only download data periodically to reduce mobile app bandwidth and mobile app loading time. For the few APIs as specified below, only delta data will be downloaded. 
+Mobile apps should only download data periodically to reduce mobile app bandwidth and mobile app loading time. For the few APIs as specified below, only delta data will be downloaded. Mobile app will keep record of the datetime when the last time api called. Datetime will be used as parameter when next time the same api will be called. Kindly refer below api for more details. 
+
+`{{bebboURL}}/api/articles/{{languageId}}?childAge=41,42,48&childGender=all&parentGender=all&category=all&**datetime=2023-12-05 19:39**`
 
 Next age period content downloads, if child age comes in range of the buffer days (e.g. 20days ago). so next age bracket data will be available on mobile for offline use. For e.g. Before completing the current development period, next data will be downloaded.
 
