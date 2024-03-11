@@ -147,7 +147,7 @@ Data which is marked as \* is updated during one of the 3 methods of syncing. Al
 
 Mobile application will download data on the app start on the below different screens.
 
-**1) After country selection screen**
+**1) Loading screen 1 - After country selection screen**
 
 When user select country and language confirm, Mobile app will download data from below apis. 
 
@@ -157,7 +157,7 @@ When user select country and language confirm, Mobile app will download data fro
 
 
 
-**2) After terms and condition screen**
+**2) Loading screen 2 - After terms and condition screen**
 
 When user accept terms and condition and proceed further at that time Mobile app will download data from below apis. 
 
@@ -179,7 +179,7 @@ When user accept terms and condition and proceed further at that time Mobile app
 
 
 
-**3) After adding Childs and proceed towards**
+**3) Loading screen 3 - After adding Childs and proceed towards**
 
 * articles - Articles based on child’s age periods
 
