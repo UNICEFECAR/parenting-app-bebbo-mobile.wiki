@@ -127,20 +127,20 @@ The app’s content is downloaded during onboarding in the language selected by 
 |Taxonomy data(master data)|Multilingual|>200|
 |Standard deviation 45 scenario text|Multilingual|>10|
 
-Data which is marked as \* is updated during one of the 3 methods of syncing. All pre-populated content is updated when a new version is released.
+Data which is marked as \* is updated during one of the 3 methods of syncing. All pre-populated content is updated when a new version is released. Loading screen images (Dynamic sponsors and national partner images are added in build)
+
 
 **Note:** User interface string literals stay embedded in app build for all languages.
 
 <a name="_heading=h.2hbqj83plliy"></a>**Dynamic data which are downloaded via APIs (from CMS)**
 
-1. Loading screen images (Dynamic sponsors and national partner images is downloaded images)
 1. Static page content
 1. Basic Pages (Terms and Conditions, About us, Privacy Policy and Survey links)
 1. Category and tags listing with all taxonomy data
 1. FAQ content
 1. Daily notification data
 1. All games details
-1. Articles based on child’s age period and all articles related to Growth, Development tool(milestone), Vaccination, Health Check-up
+1. Articles for all child’s age period and all articles related to Growth, Development tool(milestone), Vaccination, Health Check-up
 1. Content for Tools - Growth, Development(milestones), Vaccination, Health Check-up - All age data is downloaded.
 
 ### 1. Onboarding on Bebbo App
@@ -151,7 +151,6 @@ Mobile application will download data on the app start on the below different sc
 
 When user select country and language confirm, Mobile app will download data from below apis. 
 
-* sponsors - Loading screen images (Dynamic sponsors and national partner images is downloaded images)
 * basic-pages - Static page content like privacy policy, terms and condition, about us
 * taxonomies - Category and tags listing with all taxonomy data
 
@@ -171,19 +170,14 @@ When user accept terms and condition and proceed further at that time Mobile app
 * vaccinations - list of vaccine data
 * health_check_ups - List of Health checkup records
 * standard_deviation - 45 growth scenarios 
-* pinned-contents/{{languageId}}/vaccinations - pinned articles for vaccinations
-* pinned-contents/{{languageId}}/health_check_ups - Pinned article for healthcheckups
-* pinned-contents/{{languageId}}/child_growth - Pinned articles for growth scenario 
-* pinned-contents/{{languageId}}/faq - Pinned article for FAQ articles
-* related-article-contents/{{languageId}}/milestone - related articles for milestones
 
 
 
 **3) Loading screen 3 - After adding Childs and proceed towards**
 
-* articles - Articles based on child’s age periods. Required age periods are passed in URL using comma separator. 
+* articles - Articles for all child’s age periods from all categories. 
 
-`{{bebboURL}}/api/articles/{{languageId}}?childAge=41,42,48&childGender=all&parentGender=all&category=all`
+`{{bebboURL}}/api/articles/{{languageId}}?childAge=all&childGender=all&parentGender=all&category=all`
 
 
 
@@ -194,9 +188,8 @@ Mobile applications will download data periodically (monthly and weekly) when th
 
 Mobile apps should only download data periodically to reduce mobile app bandwidth and mobile app loading time. For the few APIs as specified below, only delta data will be downloaded. Mobile app will keep record of the datetime when the last time api called. Datetime will be used as parameter when next time the same api will be called. Kindly refer below api for more details. 
 
-`{{bebboURL}}/api/articles/{{languageId}}?childAge=41,42,48&childGender=all&parentGender=all&category=all&**datetime=2023-12-05 19:39**`
+`{{bebboURL}}/api/articles/{{languageId}}?childAge=all&childGender=all&parentGender=all&category=all&**datetime=2023-12-05 19:39**`
 
-Next age period content downloads, if child age comes in range of the buffer days (e.g. 20days ago). so next age bracket data will be available on mobile for offline use. For e.g. Before completing the current development period, next data will be downloaded.
 
 **API capabilities**
 
@@ -209,14 +202,11 @@ On the mobile side, APIs are divided into different groups which will sync data 
 - Category and tags listing with other taxonomy
 - FAQ content
 - All game details
-- Development period pinned Articles - growth, development tool(milestone), vaccination, health checkup,
-- Home screen data for categories (play and learning, nutrition, and breastfeeding, parenting corner, responsive parenting, safety and protection, health, and wellbeing) - As per user preference.
+- All Articles data for all categories and all age periods
 - Video Articles
-- Development period girl and boy article
 
 **Monthly:**
 
-- Loading screen images (Dynamic sponsors and national partner images will be downloaded images)
 - Static page content (About US, T&C, PP)
 - Daily notification data
 - Development diary tool data - growth (standard deviation), development tool(milestone)m development period, vaccination, health checkup - All age data will be downloaded.
@@ -230,26 +220,19 @@ On the mobile side, APIs are divided into different groups which will sync data 
 |Monthly| daily-homescreen-messages |5\.75|No|
 |Monthly| milestones |12\.06|No|
 |**Weekly**| faqs |51\.92|Yes|
-|Monthly| sponsors |2\.17|No|
 |**Weekly**| taxonomies |30|No|
 |Monthly| child-development-data |3\.73|No|
 |Monthly| vaccinations |2\.28|No|
 |**Weekly**| activities |145\.3|Yes|
 |Monthly| health-checkup-data |1\.4|No|
-|**Weekly**|pinned-contents\/{{languageId}}\/child\_growth|57|No|
-|**Weekly**| pinned-contents\/{{languageId}}\/health_check_ups|17\.26|No|
-|**Weekly**|pinned-contents\/{{languageId}}\/faq|179\.47|Yes|
-|**Weekly**|pinned-contents\/{{languageId}}\/vaccinations|8\.97|No|
 |Monthly|standard\_deviation|2\.99|No|
-|**Weekly**|related-article-contents\/{{languageId}}\/milestone|15\.13|No|
-|**Weekly**|updated-pinned-contents\/{{languageId}}\/faq|179\.47|Yes|
 
 Note: surveys and check-update apis are called every time on app start. 
 
 ### 3. Sync from Settings
 **Download update**
 
-Content is updated when the ‘Download update’ button is tapped and confirmed. It only downloads content related to child age period and only delta content for the few APIs (article, games, video article, FAQ, pinned article for FAQ, pinned article FAQ new). When the download is complete, the user sees a message that updates were successful. If the download was interrupted, the user sees a notice and a prompt to retry downloading.          
+Content is updated when the ‘Download update’ button is tapped and confirmed. It only downloads content for all age period period and only delta content for the few APIs (article, games, video article, FAQ). When the download is complete, the user sees a message that updates were successful. If the download was interrupted, the user sees a notice and a prompt to retry downloading.          
 
 **Download all data**
 
@@ -262,7 +245,7 @@ Considering Data Saver Mode OFF, if low bandwidth detected then the app prompts 
 
 Considering Data Saver Mode ON, but good bandwidth detected then the app prompts the user to disable it, so images are downloaded.
 
-On first download all, it downloads all child group data, but when user downloads all data again at that time only updated delta is downloaded for a few APIs (article, games, video article, FAQ, pinned article for FAQ, pinned article FAQ new).
+On first download all, it downloads all child group data, but when user downloads all data again at that time only updated delta is downloaded for a few APIs (article, games, video article, FAQ).
 
 ### 4\. Force Update 
 There is a small API providing information about whether the app must update data. In the CMS, there is a flag that can be set/unset by CMS admin. If it is true then the mobile app must update mobile data, if it is false, then the mobile app can perform sync as per defined periodicity.
@@ -352,19 +335,13 @@ If development period will be the same after updating date of birth:
 |EnteredHealth checkup details|Yes|No|No|No|No|
 |EnteredHealth checkup Reminder|Yes|No|No|No|No|
 |Entered Additional doctor Visit Details|Yes|No|No|No|No|
-|Article Data - Download|Yes|No|No|No|No|
+|Article Data - Download|No|No|No|No|No|
 
 Above table shows which field update impacts the entered data in the mobile app if development period is different after updating the child and parents’ details:
 
 “Yes” means need to clean up previous data. 
 
 “No” means no impact on the details when a field gets updated.<a name="_heading=h.km3jnqhnuwxj"></a>
-
-**ONLINE**
-
-New data (Home screen data for categories like play and learning, nutrition, and breastfeeding, parenting corner, responsive parenting, safety and protection, health, and wellbeing) will be downloaded. Articles will be downloaded for a new age group.
-
-**OFFLINE**
 
 - Mobile app saves child data, but related data will be downloaded once the app is online.
 - App will remind users to connect to the internet to download child age related data.
